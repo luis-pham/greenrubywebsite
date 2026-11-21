@@ -38,6 +38,7 @@ final class PathBuilder
         'bookingTerms' => ['en' => 'booking-terms-and-conditions', 'vi' => 'dieu-khoan-dat-tour'],
         'ecoDashboard' => ['en' => 'eco-dashboard', 'vi' => 'bao-cao-sinh-thai'],
         'brandFacts' => ['en' => 'about-us/brand-facts', 'vi' => 'gioi-thieu/thong-tin-thuong-hieu'],
+        'muslimFriendly' => ['en' => 'muslim-friendly-cruises', 'vi' => 'du-thuyen-than-thien-voi-nguoi-hoi-giao'],
         'guides' => ['en' => 'guides', 'vi' => 'cam-nang'],
         'destinations' => ['en' => 'destinations', 'vi' => 'dia-diem-tham-quan'],
         'guideFirstTime' => ['en' => 'guides/first-time-halong-bay-cruise', 'vi' => 'cam-nang/lan-dau-di-du-thuyen-ha-long'],

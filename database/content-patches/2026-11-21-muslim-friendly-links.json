@@ -1,0 +1,65 @@
+{
+  "name": "2026-11-21 Muslim-friendly cruises: contextual links to the new landing page from the dietary FAQs (EN 45, VI 108), the luxury-cruise guides (EN 235, VI 240) and the Meet Indonesia news (EN 273, VI 274)",
+  "reviewed": "2026-11-21; reports/halal-muslim-friendly-seo-implementation-2026-11.md. Old values read from the local copy (15/11) and, for the FAQs, the live HTML of 21/11; ops refuse to write if production differs. Apply only AFTER the web deploy (the links 404 before).",
+  "revalidate": [
+    "content",
+    "articles",
+    "faqs"
+  ],
+  "ops": [
+    {
+      "table": "app_faq",
+      "id": "45",
+      "column": "answer",
+      "type": "set",
+      "old": "<p>Yes. Tell us your dietary requirements at booking - with advance notice we can prepare vegetarian, vegan, halal, and allergy-conscious menus.</p>",
+      "new": "<p>Yes. Tell us your dietary requirements at booking - with advance notice we can prepare vegetarian, vegan, halal, and allergy-conscious menus.</p><p>For Halal dining, the dedicated Halal kitchen and the planned prayer room, see <a href=\"/muslim-friendly-cruises\">our Muslim-friendly cruises page</a>. Halal certification is in progress and has not been issued yet.</p>",
+      "note": "EN FAQ dietary: link to the landing page"
+    },
+    {
+      "table": "app_faq",
+      "id": "108",
+      "column": "answer",
+      "type": "set",
+      "old": "<p>Có. Chỉ cần báo trước khi đặt phòng — chúng tôi chuẩn bị thực đơn phù hợp cho ăn chay, dị ứng và cả trẻ em.</p>",
+      "new": "<p>Có. Chỉ cần báo trước khi đặt phòng — chúng tôi chuẩn bị thực đơn phù hợp cho ăn chay, dị ứng và cả trẻ em.</p><p>Với nhu cầu ăn Halal, bếp Halal riêng và phòng cầu nguyện dự kiến, mời bạn xem <a href=\"/vi/du-thuyen-than-thien-voi-nguoi-hoi-giao\">trang du thuyền thân thiện với du khách Hồi giáo</a>. Chứng nhận Halal đang trong quá trình thực hiện, chưa được cấp.</p>",
+      "note": "VI FAQ dietary: link to the landing page"
+    },
+    {
+      "table": "app_article",
+      "id": "235",
+      "column": "content",
+      "type": "replace",
+      "old": "The company is working with HALCERT on Halal certification, which has not yet been awarded. Tell the reservations team",
+      "new": "The company is working with HALCERT on Halal certification, which has not yet been awarded. <a href=\"/muslim-friendly-cruises\">Our Muslim-friendly cruises page</a> sets out what is planned. Tell the reservations team",
+      "note": "EN how-to-choose article, question 11: contextual link"
+    },
+    {
+      "table": "app_article",
+      "id": "240",
+      "column": "content",
+      "type": "replace",
+      "old": "chứng nhận Halal của Green Ruby đang trong quá trình thực hiện, chưa được cấp.",
+      "new": "chứng nhận Halal của Green Ruby đang trong quá trình thực hiện, chưa được cấp (xem <a href=\"/vi/du-thuyen-than-thien-voi-nguoi-hoi-giao\">du thuyền thân thiện với du khách Hồi giáo</a>).",
+      "note": "VI choosing article: contextual link"
+    },
+    {
+      "table": "app_article",
+      "id": "273",
+      "column": "content",
+      "type": "replace",
+      "old": "<p>Planned facilities include a dedicated Halal kitchen and a prayer room for Muslim guests.</p>",
+      "new": "<p>Planned facilities include a dedicated Halal kitchen and a prayer room for Muslim guests. Details are on the <a href=\"/muslim-friendly-cruises\">Muslim-friendly cruises page</a>.</p>",
+      "note": "EN Meet Indonesia news: contextual link"
+    },
+    {
+      "table": "app_article",
+      "id": "274",
+      "column": "content",
+      "type": "replace",
+      "old": "bao gồm khu bếp Halal riêng biệt và không gian cầu nguyện dành cho hành khách.</p>",
+      "new": "bao gồm khu bếp Halal riêng biệt và không gian cầu nguyện dành cho hành khách. Thông tin chi tiết có tại trang <a href=\"/vi/du-thuyen-than-thien-voi-nguoi-hoi-giao\">du thuyền thân thiện với du khách Hồi giáo</a>.</p>",
+      "note": "VI Meet Indonesia news: contextual link"
+    }
+  ]
+}

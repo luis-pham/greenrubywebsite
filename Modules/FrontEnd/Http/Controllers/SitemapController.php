@@ -150,6 +150,7 @@ class SitemapController extends Controller
         // Services, gallery and FAQ hubs live in their own sitemaps (sitemap-service/-category-gallery/-category-faq).
         $entries = array_merge($entries, $this->nextOnlyEntries(self::ECO_DASHBOARD_PATH, '', 'monthly', '0.6'));
         $entries = array_merge($entries, $this->nextOnlyEntries(self::BRAND_FACTS_PATH, '', 'monthly', '0.6'));
+        $entries = array_merge($entries, $this->nextOnlyEntries(self::MUSLIM_FRIENDLY_PATH, '', 'monthly', '0.7'));
         $entries = array_merge($entries, $this->nextOnlyEntries(self::BOOKING_TERMS_PATH, '', 'yearly', '0.3'));
         foreach (self::GUIDE_PATHS as $code => $paths) {
             $entries = array_merge($entries, $this->nextOnlyEntries($this->visiblePaths($code, $paths), '', 'monthly', '0.8'));
@@ -595,6 +596,9 @@ class SitemapController extends Controller
 
     /** Must match `segments.brandFacts` in greenruby-web/src/lib/i18n.ts. */
     private const BRAND_FACTS_PATH = ['en' => 'about-us/brand-facts', 'vi' => 'gioi-thieu/thong-tin-thuong-hieu'];
+
+    /** Muslim-friendly cruises landing page (EN/VI only). Must match `segments.muslimFriendly` in greenruby-web/src/lib/i18n.ts. */
+    private const MUSLIM_FRIENDLY_PATH = ['en' => 'muslim-friendly-cruises', 'vi' => 'du-thuyen-than-thien-voi-nguoi-hoi-giao'];
 
     /**
      * One entry per language for a page that exists only on the Next.js frontend, keyed by language code
