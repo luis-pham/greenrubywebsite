@@ -5,7 +5,8 @@
  *
  *   php scripts/import-muslim-friendly.php                 dry run: what would be created / updated / left unchanged
  *   php scripts/import-muslim-friendly.php --apply         write (one transaction, JSON backup first), then revalidate
- *   php scripts/import-muslim-friendly.php --apply --publish   same, and publish the two articles (default: draft)
+ *   php scripts/import-muslim-friendly.php --apply --publish   same, and publish the articles (default: draft)
+ *   php scripts/import-muslim-friendly.php --only=halong --apply   only one article pair (food | halong)
  *   CMS_ROOT=/var/www/html php /tmp/import-muslim-friendly.php --data=/tmp/muslim-friendly --apply
  *
  * Idempotent: articles are matched by (language, slug). A new slug is inserted; an existing one is updated only in
@@ -25,7 +26,7 @@ require $root . '/vendor/autoload.php';
 $app = require $root . '/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
-$options = getopt('', ['apply', 'publish', 'data:']);
+$options = getopt('', ['apply', 'publish', 'data:', 'only:']);
 $apply = isset($options['apply']);
 $publish = isset($options['publish']);
 $dataDir = rtrim($options['data'] ?? $root . '/database/data/muslim-friendly', '/');
@@ -89,6 +90,12 @@ $articles = [
         'image_credit' => null,
     ],
 ];
+
+// --only=halong: only that article pair (and its registry rows), so admin edits to the other articles are left alone.
+if (isset($options['only'])) {
+    $articles = array_filter($articles, fn ($key) => str_starts_with($key, $options['only'] . ':'), ARRAY_FILTER_USE_KEY);
+    $articles || fail("no article pair {$options['only']}");
+}
 
 // [keyword, intent, owner (path or article:{pair}:{lang}), type, role, cluster, note]
 $owners = [
@@ -164,6 +171,9 @@ foreach ($articles as $code => $a) {
 
 foreach ($owners as $code => $rows) {
     foreach ($rows as [$keyword, $intent, $owner, $type, $role, $cluster, $note]) {
+        if (isset($options['only']) && !str_starts_with($owner, 'article:' . $options['only'] . ':')) {
+            continue;
+        }
         $key = KeywordMatcher::normalize($keyword);
         $existing = DB::table('app_seo_owner')->where('language_id', $languages[$code])->where('keyword_key', $key)->where('intent', $intent)->first();
         $plan['owners'][] = compact('code', 'keyword', 'key', 'intent', 'owner', 'type', 'role', 'cluster', 'note') + ['existing' => $existing];
