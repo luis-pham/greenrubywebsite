@@ -1,6 +1,6 @@
 <?php
 /**
- * Muslim-friendly cruises (2026-11-21): the food guide article in EN + VI, its translation link, and the SEO keyword
+ * Muslim-friendly cruises (2026-11-21): the food guide and the Ha Long Halal food guide in EN + VI, their translation links, and the SEO keyword
  * registry rows for the new landing page (/muslim-friendly-cruises, /vi/du-thuyen-than-thien-voi-nguoi-hoi-giao).
  *
  *   php scripts/import-muslim-friendly.php                 dry run: what would be created / updated / left unchanged
@@ -30,13 +30,13 @@ $apply = isset($options['apply']);
 $publish = isset($options['publish']);
 $dataDir = rtrim($options['data'] ?? $root . '/database/data/muslim-friendly', '/');
 
-const COVER = '/upload/2026/11/21/vietnamese-pho-bo-beef-noodle-soup.jpg';
-const CREDIT_EN = 'Photo: Andy Li, CC0, via Wikimedia Commons';
-const CREDIT_VI = 'Ảnh: Andy Li, CC0, qua Wikimedia Commons';
+const PHO_COVER = '/upload/2026/11/21/vietnamese-pho-bo-beef-noodle-soup.jpg';
+const HALONG_COVER = '/upload/2026/10/21/toan-canh-vinh-ha-long-tu-dinh-dao-ti-top.jpg';
 const MANAGED = ['title', 'seo_title', 'seo_description', 'focus_keyword', 'lead', 'content', 'image_link', 'image_alt', 'image_credit', 'evidence_status'];
 
+// Article pairs: key "{pair}:{lang}". The EN and VI article of a pair are linked as translations.
 $articles = [
-    'en' => [
+    'food:en' => [
         'category' => 'travel-tips',
         'slug' => 'is-vietnamese-food-halal',
         'file' => 'is-vietnamese-food-halal.en.html',
@@ -45,10 +45,11 @@ $articles = [
         'seo_description' => 'Is pho Halal? What about banh mi? A practical guide for Muslim travellers in Vietnam: what to check, what to ask, and how to plan Halal meals on a cruise.',
         'focus_keyword' => 'is pho halal',
         'lead' => 'Vietnamese food is not automatically Halal, and not automatically off-limits either. It depends on where the meat comes from, what goes into the broth and sauces, and how the kitchen prepares it. Here is what to check with pho, banh mi and other favourites.',
+        'image_link' => PHO_COVER,
         'image_alt' => 'A bowl of beef pho with rice noodles, sliced beef and fresh herbs, with a basket of mint and lime on the side',
-        'image_credit' => CREDIT_EN,
+        'image_credit' => 'Photo: Andy Li, CC0, via Wikimedia Commons',
     ],
-    'vi' => [
+    'food:vi' => [
         'category' => 'hanh-trinh',
         'slug' => 'am-thuc-viet-nam-co-halal-khong',
         'file' => 'am-thuc-viet-nam-co-halal-khong.vi.html',
@@ -57,20 +58,49 @@ $articles = [
         'seo_description' => 'Phở, bánh mì có Halal không? Những điều cần kiểm tra về nguồn gốc thịt, nước dùng, cách chế biến và cách sắp xếp bữa ăn Halal khi đi du thuyền Hạ Long.',
         'focus_keyword' => 'ẩm thực việt nam có halal không',
         'lead' => 'Ẩm thực Việt Nam không mặc nhiên là Halal, nhưng cũng không phải món nào cũng cấm kỵ. Điều quyết định là nguồn gốc thịt, nguyên liệu nấu nước dùng, nước sốt và cách nhà bếp chế biến. Dưới đây là những điều cần kiểm tra với phở, bánh mì và các món quen thuộc.',
+        'image_link' => PHO_COVER,
         'image_alt' => 'Bát phở bò với bánh phở, thịt bò thái lát và rau thơm, bên cạnh rổ rau húng và chanh',
-        'image_credit' => CREDIT_VI,
+        'image_credit' => 'Ảnh: Andy Li, CC0, qua Wikimedia Commons',
+    ],
+    'halong:en' => [
+        'category' => 'destinations',
+        'slug' => 'halal-food-in-halong-bay',
+        'file' => 'halal-food-in-halong-bay.en.html',
+        'title' => 'Halal Food in Ha Long Bay: A Guide for Muslim Travelers',
+        'seo_title' => 'Halal Food in Ha Long Bay: Restaurants & Cruise Dining',
+        'seo_description' => 'Where to find Halal food in Ha Long, what to check with local seafood such as squid cakes, and how to arrange Halal meals on a Ha Long Bay or Lan Ha Bay cruise.',
+        'focus_keyword' => 'halal food halong bay',
+        'lead' => 'Halal food is available in Ha Long, but options are more limited than in Hanoi. Where to look around Bai Chay, what to ask about local seafood, and how to arrange Halal meals before a Ha Long Bay or Lan Ha Bay cruise.',
+        'image_link' => HALONG_COVER,
+        'image_alt' => 'Panoramic view of Ha Long Bay from the summit of Ti Top Island, with limestone islands and boats on calm water',
+        'image_credit' => null,
+    ],
+    'halong:vi' => [
+        'category' => 'hanh-trinh',
+        'slug' => 'am-thuc-halal-tai-ha-long',
+        'file' => 'am-thuc-halal-tai-ha-long.vi.html',
+        'title' => 'Ẩm Thực Halal Tại Hạ Long: Hướng Dẫn Cho Du Khách Hồi Giáo',
+        'seo_title' => 'Ăn Uống Halal Tại Hạ Long: Nhà Hàng & Du Thuyền',
+        'seo_description' => 'Tìm đồ ăn Halal ở Hạ Long, những lưu ý với hải sản và chả mực, cách chuẩn bị bữa ăn Halal trên du thuyền vịnh Hạ Long, vịnh Lan Hạ cho du khách Hồi giáo.',
+        'focus_keyword' => 'ẩm thực halal hạ long',
+        'lead' => 'Hạ Long có lựa chọn ăn uống Halal, nhưng không nhiều như Hà Nội. Nên tìm ở đâu quanh Bãi Cháy, cần hỏi gì về hải sản địa phương và chuẩn bị bữa ăn Halal thế nào trước chuyến du thuyền vịnh Hạ Long, vịnh Lan Hạ.',
+        'image_link' => HALONG_COVER,
+        'image_alt' => 'Toàn cảnh vịnh Hạ Long nhìn từ đỉnh đảo Ti Tốp, với những đảo đá vôi và tàu thuyền trên mặt nước yên bình',
+        'image_credit' => null,
     ],
 ];
 
-// keyword => [intent, owner (path or article:{lang}), page role, cluster]; supporting keywords in the note.
+// [keyword, intent, owner (path or article:{pair}:{lang}), type, role, cluster, note]
 $owners = [
     'en' => [
         ['ha long bay halal cruise', 'C', '/muslim-friendly-cruises', 'page', 'pillar', 'Halal & Muslim travel', 'Also: halal cruise halong bay, halal halong bay cruise, muslim friendly cruise, halong bay cruise halal food. Landing page 2026-11-21.'],
-        ['is pho halal', 'I', 'article:en', 'article', 'detail', 'Halal & Muslim travel', 'Also: halal banh mi, halal vietnamese food, is vietnamese food halal, halal food vietnam, halal food hanoi, muslim travel vietnam. Food guide 2026-11-21; must not target "halal cruise halong bay".'],
+        ['is pho halal', 'I', 'article:food:en', 'article', 'detail', 'Halal & Muslim travel', 'Also: halal banh mi, halal vietnamese food, is vietnamese food halal, halal food vietnam, halal food hanoi, muslim travel vietnam. Food guide 2026-11-21; must not target "halal cruise halong bay".'],
+        ['halal food halong bay', 'I', 'article:halong:en', 'article', 'detail', 'Halal & Muslim travel', 'Also: halong bay halal food, halal restaurants in halong, halal food on halong bay cruise (informational). Destination guide 2026-11-21; the commercial cruise intent stays with /muslim-friendly-cruises.'],
     ],
     'vi' => [
         ['du thuyền hạ long thân thiện với khách hồi giáo', 'C', '/vi/du-thuyen-than-thien-voi-nguoi-hoi-giao', 'page', 'pillar', 'Halal & Muslim travel', 'Cũng gồm: du thuyền halal hạ long, du thuyền halal. Landing page 2026-11-21.'],
-        ['ẩm thực việt nam có halal không', 'I', 'article:vi', 'article', 'detail', 'Halal & Muslim travel', 'Cũng gồm: phở có halal không, bánh mì halal. Bài hướng dẫn 2026-11-21.'],
+        ['ẩm thực việt nam có halal không', 'I', 'article:food:vi', 'article', 'detail', 'Halal & Muslim travel', 'Cũng gồm: phở có halal không, bánh mì halal. Bài hướng dẫn 2026-11-21.'],
+        ['ẩm thực halal hạ long', 'I', 'article:halong:vi', 'article', 'detail', 'Halal & Muslim travel', 'Cũng gồm: nhà hàng halal hạ long, ăn halal trên du thuyền hạ long (thông tin). Bài điểm đến 2026-11-21.'],
     ],
 ];
 
@@ -90,7 +120,7 @@ $backup = ['articles' => [], 'owners' => []];
 $now = now()->format('Y-m-d H:i:s');
 
 foreach ($articles as $code => $a) {
-    $languageId = $languages[$code];
+    $languageId = $languages[explode(':', $code)[1]];
     $category = DB::table('app_category')->where('language_id', $languageId)->where('slug', $a['category'])->first();
     $category ?? fail("category {$a['category']} ($code) missing");
     $html = @file_get_contents("$dataDir/{$a['file']}");
@@ -105,7 +135,7 @@ foreach ($articles as $code => $a) {
     mb_strlen($a['seo_title']) <= 65 || fail("$code seo_title over 65 characters");
     $fields = [
         'title' => $a['title'], 'seo_title' => $a['seo_title'], 'seo_description' => $a['seo_description'],
-        'focus_keyword' => $a['focus_keyword'], 'lead' => $a['lead'], 'content' => $content, 'image_link' => COVER,
+        'focus_keyword' => $a['focus_keyword'], 'lead' => $a['lead'], 'content' => $content, 'image_link' => $a['image_link'],
         'image_alt' => $a['image_alt'], 'image_credit' => $a['image_credit'], 'evidence_status' => 'verified',
     ];
     $row = DB::table('app_article')->where('language_id', $languageId)->where('slug', $a['slug'])->first();
@@ -189,10 +219,11 @@ $ids = DB::transaction(function () use ($plan, $articles, $languages, $now) {
         $ids[$code] = $id;
     }
     foreach ($plan['owners'] as $o) {
-        $ownerUrl = str_starts_with($o['owner'], 'article:')
-            ? ($o['code'] === 'vi' ? '/vi/blog/' : '/blog/') . $articles[$o['code']]['category'] . '/' . $articles[$o['code']]['slug'] . '.html'
+        $ref = str_starts_with($o['owner'], 'article:') ? substr($o['owner'], strlen('article:')) : null;
+        $ownerUrl = $ref
+            ? ($o['code'] === 'vi' ? '/vi/blog/' : '/blog/') . $articles[$ref]['category'] . '/' . $articles[$ref]['slug'] . '.html'
             : $o['owner'];
-        $ownerRef = str_starts_with($o['owner'], 'article:') ? $ids[$o['code']] : null;
+        $ownerRef = $ref ? $ids[$ref] : null;
         $values = [
             'keyword' => $o['keyword'], 'owner_url' => $ownerUrl, 'owner_type' => $o['type'], 'owner_ref' => $ownerRef,
             'page_role' => $o['role'], 'cluster' => $o['cluster'], 'status' => 'active', 'note' => $o['note'], 'updated_at' => $now, 'updated_by' => 1,
@@ -207,12 +238,14 @@ $ids = DB::transaction(function () use ($plan, $articles, $languages, $now) {
     return $ids;
 });
 
-// EN and VI articles are translations of each other (language switcher, hreflang).
-$pair = [$ids['en'], $ids['vi']];
-if (ContentTranslations::linkedId('article', $ids['en'], $languages['vi']) !== $ids['vi']) {
-    ContentTranslations::link('article', $pair, 1, 'Muslim-friendly food guide EN/VI (import-muslim-friendly.php)');
-    echo "linked article #{$ids['en']} (en) ↔ #{$ids['vi']} (vi)\n";
+// The EN and VI article of each pair are translations of each other (language switcher, hreflang).
+foreach (array_unique(array_map(fn ($key) => explode(':', $key)[0], array_keys($articles))) as $pair) {
+    [$en, $vi] = [$ids["$pair:en"], $ids["$pair:vi"]];
+    if (ContentTranslations::linkedId('article', $en, $languages['vi']) !== $vi) {
+        ContentTranslations::link('article', [$en, $vi], 1, "Muslim-friendly $pair article EN/VI (import-muslim-friendly.php)");
+        echo "linked article #$en (en) ↔ #$vi (vi)\n";
+    }
 }
 
-$sent = FrontendRevalidator::send(['content', 'articles', 'article:' . $ids['en'], 'article:' . $ids['vi']]);
+$sent = FrontendRevalidator::send(array_merge(['content', 'articles'], array_map(fn ($id) => "article:$id", array_values($ids))));
 echo "Written. Backup: $backupFile. Revalidate: " . ($sent ? 'sent' : 'NOT sent (POST the tags content, articles by hand)') . "\n";
