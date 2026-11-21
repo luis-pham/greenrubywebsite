@@ -1,0 +1,46 @@
+{
+  "name": "2026-11-21 Halal guides cross-links: food guide ↔ Ha Long Halal food guide (EN 337↔339, VI 338↔340)",
+  "reviewed": "2026-11-21; reports/halal-guides-internal-linking-implementation-2026-11.md. Old values read from PRODUCTION (read-only tinker export 21/11 ~17:00, after the owner's admin save of 337/338). Apply only when 339/340 are PUBLISHED, otherwise ops 1-2 link to a 404.",
+  "revalidate": [
+    "content",
+    "articles"
+  ],
+  "ops": [
+    {
+      "table": "app_article",
+      "id": "337",
+      "column": "content",
+      "type": "replace",
+      "old": "Once the vessel has left the harbour, changing dining plans may be difficult.</p>",
+      "new": "Once the vessel has left the harbour, changing dining plans may be difficult. For restaurants, local seafood and cruise meals in the area, see our guide to <a href=\"/blog/destinations/halal-food-in-halong-bay.html\">Halal food in Ha Long Bay</a>.</p>",
+      "note": "EN food guide → EN Ha Long guide (cruise dining section)"
+    },
+    {
+      "table": "app_article",
+      "id": "338",
+      "column": "content",
+      "type": "replace",
+      "old": "Nguyên liệu và kế hoạch phục vụ thường được chuẩn bị trước theo lịch trình của tàu.</p>",
+      "new": "Nguyên liệu và kế hoạch phục vụ thường được chuẩn bị trước theo lịch trình của tàu. Về nhà hàng, hải sản địa phương và bữa ăn trên du thuyền, xem thêm cẩm nang <a href=\"/vi/blog/hanh-trinh/am-thuc-halal-tai-ha-long.html\">ẩm thực Halal tại Hạ Long</a>.</p>",
+      "note": "VI food guide → VI Ha Long guide (cruise dining section)"
+    },
+    {
+      "table": "app_article",
+      "id": "339",
+      "column": "content",
+      "type": "replace",
+      "old": "and practical advice for planning a comfortable journey.</p>",
+      "new": "and practical advice for planning a comfortable journey. For pho, banh mi and other dishes, see our guide to <a href=\"/blog/travel-tips/is-vietnamese-food-halal.html\">Vietnamese food and Halal ingredients</a>.</p>",
+      "note": "EN Ha Long guide → EN food guide (introduction)"
+    },
+    {
+      "table": "app_article",
+      "id": "340",
+      "column": "content",
+      "type": "replace",
+      "old": "chuẩn bị bữa ăn trên du thuyền vịnh Hạ Long, vịnh Lan Hạ.</p>",
+      "new": "chuẩn bị bữa ăn trên du thuyền vịnh Hạ Long, vịnh Lan Hạ. Về phở, bánh mì và các món ăn khác, xem thêm bài <a href=\"/vi/blog/hanh-trinh/am-thuc-viet-nam-co-halal-khong.html\">ẩm thực Việt Nam và các nguyên liệu Halal</a>.</p>",
+      "note": "VI Ha Long guide → VI food guide (introduction)"
+    }
+  ]
+}
