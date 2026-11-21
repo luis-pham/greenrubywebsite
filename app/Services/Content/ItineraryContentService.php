@@ -322,7 +322,7 @@ class ItineraryContentService
     public static function services(Collection $services): array
     {
         $services = \App\Services\Publication\IntlVisibility::keep('service', $services); // a new language's unpublished services
-        $showPublic = (bool) config('frontend.showPublicPrices', false);
+        $showPublic = (bool) config('frontend.showPublicServicePrices', false);
         $base = fn ($s) => [
             'id' => (int) $s->id,
             'name' => $s->name,

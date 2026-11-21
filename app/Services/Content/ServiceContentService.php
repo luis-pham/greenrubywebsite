@@ -39,7 +39,7 @@ class ServiceContentService
 
     public static function present($s, Collection $groups): array
     {
-        $showPublic = (bool) config('frontend.showPublicPrices', false);
+        $showPublic = (bool) config('frontend.showPublicServicePrices', false);
         $optional = (int) $s->type === (int) config('backend.appServiceType.exclusive');
         $group = $groups->get($s->group_id);
 

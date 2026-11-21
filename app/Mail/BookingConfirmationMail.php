@@ -67,12 +67,13 @@ class BookingConfirmationMail extends Mailable
     }
 
     /**
-     * While public prices are switched off (frontend.showPublicPrices, the same switch as the website), a request
-     * e-mail shows no amounts: the CMS rates are not published fares yet. Paid bookings always show what was charged.
+     * A request e-mail shows amounts only once both cabin fares and service prices are public (frontend.*, the same
+     * switches as the website): a total may include optional services, whose prices are not published yet.
+     * Paid bookings always show what was charged.
      */
     protected function pricesHidden(): bool
     {
-        return $this->isRequest() && ! config('frontend.showPublicPrices', false);
+        return $this->isRequest() && ! (config('frontend.showPublicPrices', false) && config('frontend.showPublicServicePrices', false));
     }
 
     /** Guest e-mail in a phase-2B locale (resources/views/emails/{locale}/booking-confirmation.blade.php). */

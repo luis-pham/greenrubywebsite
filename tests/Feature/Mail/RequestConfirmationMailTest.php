@@ -23,9 +23,18 @@ class RequestConfirmationMailTest extends BookingMailTestCase
         $this->assertStringContainsString('Estimated Total: price on request.', $out);
     }
 
+    public function test_request_hides_prices_while_service_prices_are_off(): void
+    {
+        config(['frontend.showPublicPrices' => true, 'frontend.showPublicServicePrices' => false]);
+        $out = $this->capture(new BookingConfirmationMail($this->booking('legacy')));
+
+        $this->assertStringNotContainsString('USD', $out);
+        $this->assertStringContainsString('Estimated Total: price on request.', $out);
+    }
+
     public function test_request_shows_prices_once_public_prices_are_on(): void
     {
-        config(['frontend.showPublicPrices' => true]);
+        config(['frontend.showPublicPrices' => true, 'frontend.showPublicServicePrices' => true]);
         $out = $this->capture(new BookingConfirmationMail($this->booking('legacy')));
 
         $this->assertStringContainsString('Subject: Reservation Request Received - ', $out);

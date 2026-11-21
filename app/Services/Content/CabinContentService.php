@@ -181,8 +181,8 @@ class CabinContentService
             ->get(['duration', 'guest', 'price']);
 
         $positive = $prices->filter(fn ($p) => (float) $p->price > 0);
-        $atCapacity = $positive->filter(fn ($p) => (float) $p->guest === (float) $cabin->capacity);
-        $from = $atCapacity->isNotEmpty() ? $atCapacity->min('price') : $positive->min('price');
+        // Fares are per cabin (owner price list 2026-11-21: one price for 1 or 2 guests), so "from" is the lowest fare.
+        $from = $positive->min('price');
 
         return [
             'showPublic' => true,
