@@ -8,7 +8,7 @@
  *   Royal Romance Suite    35,000,000          70,000,000
  *   Imperial Suite         60,000,000         120,000,000   (list name "Presidential Suite")
  *
- * English rows are priced in USD at the owner's rate of 26,000 VND, rounded to the dollar. A cabin whose base
+ * English rows are priced in USD at the owner's rate of 26,000 VND, rounded to the nearest 10 USD (owner 2026-11-21). A cabin whose base
  * capacity is 3 (EN Imperial Suite) gets a 3-guest fare of 1.5x, the same as BookingPricer charges for a third
  * adult in a 2-guest cabin, so EN and VI agree. Test prices on facility rows (restaurants etc.) are removed.
  *
@@ -42,10 +42,10 @@ foreach ($cabins as $c) {
         throw new RuntimeException("No fare for cabin #{$c->id} {$c->name}");
     }
     foreach ($fare as $duration => $vnd) {
-        $base = $c->code === 'en' ? round($vnd / $rate) : $vnd;
+        $base = $c->code === 'en' ? round($vnd / $rate, -1) : $vnd;
         $guests = [1 => $base, 2 => $base];
         if ((int) $c->capacity >= 3) {
-            $guests[3] = $c->code === 'en' ? round($base * 1.5) : $base * 1.5;
+            $guests[3] = $c->code === 'en' ? round($base * 1.5, -1) : $base * 1.5;
         }
         foreach ($guests as $guest => $price) {
             $rows[] = ['cabin_id' => (int) $c->id, 'duration' => $duration, 'guest' => $guest, 'price' => $price];
