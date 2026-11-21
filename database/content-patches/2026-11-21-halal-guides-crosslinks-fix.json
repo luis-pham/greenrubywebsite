@@ -1,0 +1,19 @@
+{
+  "name": "2026-11-21 fix: EN Ha Long Halal guide #339 moved to travel-tips by the owner; repoint the link in the EN food guide #337",
+  "reviewed": "2026-11-21 ~17:00; #339 category_id 571→574 in the admin at 16:51, so /blog/destinations/… 404s.",
+  "revalidate": [
+    "content",
+    "articles"
+  ],
+  "ops": [
+    {
+      "table": "app_article",
+      "id": "337",
+      "column": "content",
+      "type": "replace",
+      "old": "<a href=\"/blog/destinations/halal-food-in-halong-bay.html\">Halal food in Ha Long Bay</a>",
+      "new": "<a href=\"/blog/travel-tips/halal-food-in-halong-bay.html\">Halal food in Ha Long Bay</a>",
+      "note": "EN food guide → EN Ha Long guide, new category"
+    }
+  ]
+}

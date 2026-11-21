@@ -64,7 +64,7 @@ $articles = [
         'image_credit' => 'Ảnh: Andy Li, CC0, qua Wikimedia Commons',
     ],
     'halong:en' => [
-        'category' => 'destinations',
+        'category' => 'travel-tips', // moved from destinations by the owner in the admin (2026-11-21)
         'slug' => 'halal-food-in-halong-bay',
         'file' => 'halal-food-in-halong-bay.en.html',
         'title' => 'Halal Food in Ha Long Bay: A Guide for Muslim Travelers',
