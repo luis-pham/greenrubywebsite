@@ -9,8 +9,7 @@
  *   Imperial Suite         60,000,000         120,000,000   (list name "Presidential Suite")
  *
  * English rows are priced in USD at the owner's rate of 26,000 VND, rounded to the nearest 10 USD (owner 2026-11-21). A cabin whose base
- * capacity is 3 (EN Imperial Suite) gets a 3-guest fare of 1.5x, the same as BookingPricer charges for a third
- * adult in a 2-guest cabin, so EN and VI agree. Test prices on facility rows (restaurants etc.) are removed.
+ * capacity was 3 (EN Imperial Suite) is set to base 2 (owner 2026-11-22), so supplements are the same in EN and VI. Test prices on facility rows (restaurants etc.) are removed.
  *
  * Usage (inside the CMS container): php artisan tinker --execute='require "scripts/cabin-prices-20261121.php";'
  * Set CABIN_PRICES_APPLY=1 to write; otherwise it prints the plan only. A JSON backup of app_cabin_price is
@@ -27,6 +26,10 @@ $fares = [
     'Imperial Suite' => [2 => 60000000, 3 => 120000000],
 ];
 $apply = getenv('CABIN_PRICES_APPLY') === '1';
+// Owner 2026-11-22: every cabin is priced for 2 guests. EN Imperial Suite rows still had base capacity 3 (VI: 2), so a
+// third guest there paid a fixed 1.5x fare whatever their age; at base 2 the supplements match VI (adult 50%,
+// child 6-12 37.5%, 2-5 25%). Occupancy limits (occupancy_limits, "4+4") are unchanged.
+$baseCapacity = 2;
 
 $cabins = DB::table('app_cabin as c')
     ->join('ad_language as l', 'l.id', '=', 'c.language_id')
@@ -44,7 +47,7 @@ foreach ($cabins as $c) {
     foreach ($fare as $duration => $vnd) {
         $base = $c->code === 'en' ? round($vnd / $rate, -1) : $vnd;
         $guests = [1 => $base, 2 => $base];
-        if ((int) $c->capacity >= 3) {
+        if (min((int) $c->capacity, $baseCapacity) >= 3) {
             $guests[3] = $c->code === 'en' ? round($base * 1.5, -1) : $base * 1.5;
         }
         foreach ($guests as $guest => $price) {
@@ -73,10 +76,15 @@ if (!is_dir($dir)) {
     mkdir($dir, 0775, true);
 }
 $backup = $dir . '/app_cabin_price-before-20261121-' . date('His') . '.json';
-file_put_contents($backup, json_encode(DB::table('app_cabin_price')->get(), JSON_PRETTY_PRINT));
+file_put_contents($backup, json_encode(['app_cabin_price' => DB::table('app_cabin_price')->get(), 'capacity' => DB::table('app_cabin')->whereIn('id', $cabinIds)->pluck('capacity', 'id')], JSON_PRETTY_PRINT));
 echo "Backup: {$backup}\n";
 
-DB::transaction(function () use ($cabinIds, $facilityIds, $rows) {
+$recap = $cabins->filter(fn ($c) => (int) $c->capacity > $baseCapacity)->pluck('id')->map(fn ($id) => (int) $id)->all();
+echo 'Base capacity -> ' . $baseCapacity . ' for cabins: ' . (implode(',', $recap) ?: 'none') . "\n";
+DB::transaction(function () use ($cabinIds, $facilityIds, $rows, $recap, $baseCapacity) {
+    if ($recap !== []) {
+        DB::table('app_cabin')->whereIn('id', $recap)->update(['capacity' => $baseCapacity, 'updated_at' => now()]);
+    }
     DB::table('app_cabin_price')->whereIn('cabin_id', array_merge($cabinIds, $facilityIds))->delete();
     DB::table('app_cabin_price')->insert($rows);
 });
