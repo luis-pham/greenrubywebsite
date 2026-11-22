@@ -111,7 +111,12 @@ class CabinContentService
         $otherCabins = $cruise
             ? self::listAccommodation((int) $language->id, (int) $cruise->id)
                 ->filter(fn ($c) => (int) $c->id !== $cabinId)
-                ->map(fn ($c) => self::summary($c))
+                // + the card's lowest fare (null while public prices are off), so guests can compare up and down.
+                ->map(function ($c) use ($language) {
+                    $p = self::pricing($c, $language);
+
+                    return self::summary($c) + ['fromPrice' => $p['fromPrice'], 'currency' => $p['showPublic'] ? $p['currency'] : null];
+                })
                 ->values()
             : collect();
 
