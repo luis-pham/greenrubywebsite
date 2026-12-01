@@ -1,0 +1,72 @@
+{
+ "hero": {
+  "file": "halong-bay-floating-fishing-village-2011.jpg",
+  "orig": [
+   4272,
+   2848
+  ],
+  "orig_bytes": 4703847,
+  "out": [
+   1920,
+   1280
+  ],
+  "out_bytes": 463131,
+  "q": 86
+ },
+ "postcard": {
+  "file": "halong-bay-sampan-postcard-c1900.jpg",
+  "orig": [
+   4669,
+   3041
+  ],
+  "orig_bytes": 6001063,
+  "out": [
+   1600,
+   1042
+  ],
+  "out_bytes": 481181,
+  "q": 86
+ },
+ "home": {
+  "file": "halong-bay-floating-home-2008.jpg",
+  "orig": [
+   3264,
+   2448
+  ],
+  "orig_bytes": 3833795,
+  "out": [
+   1600,
+   1200
+  ],
+  "out_bytes": 397674,
+  "q": 86
+ },
+ "fishing": {
+  "file": "halong-bay-fishing-boat-2014.jpg",
+  "orig": [
+   3171,
+   2114
+  ],
+  "orig_bytes": 6168998,
+  "out": [
+   1600,
+   1067
+  ],
+  "out_bytes": 479018,
+  "q": 86
+ },
+ "hangtrai": {
+  "file": "hang-trai-island-cua-van-2025.jpg",
+  "orig": [
+   1024,
+   768
+  ],
+  "orig_bytes": 210450,
+  "out": [
+   1024,
+   768
+  ],
+  "out_bytes": 150002,
+  "q": 86
+ }
+}
