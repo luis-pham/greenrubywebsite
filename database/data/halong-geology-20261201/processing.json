@@ -1,0 +1,106 @@
+{
+ "hero": {
+  "file": "halong-bay-limestone-towers.jpg",
+  "orig": [
+   5910,
+   4000
+  ],
+  "orig_bytes": 2108044,
+  "out": [
+   1920,
+   1299
+  ],
+  "out_bytes": 328563
+ },
+ "fengcong": {
+  "file": "halong-bay-clustered-limestone-peaks.jpg",
+  "orig": [
+   6000,
+   4000
+  ],
+  "orig_bytes": 12408540,
+  "out": [
+   1600,
+   1067
+  ],
+  "out_bytes": 195597
+ },
+ "fenglin": {
+  "file": "halong-bay-isolated-limestone-towers.jpg",
+  "orig": [
+   3984,
+   2656
+  ],
+  "orig_bytes": 4217615,
+  "out": [
+   1600,
+   1067
+  ],
+  "out_bytes": 172848
+ },
+ "sungsot": {
+  "file": "sung-sot-cave-chamber-2024.jpg",
+  "orig": [
+   5983,
+   3994
+  ],
+  "orig_bytes": 28693842,
+  "out": [
+   1600,
+   1068
+  ],
+  "out_bytes": 358955
+ },
+ "notch": {
+  "file": "halong-bay-marine-notch.jpg",
+  "orig": [
+   6000,
+   4000
+  ],
+  "orig_bytes": 11487515,
+  "out": [
+   1600,
+   1067
+  ],
+  "out_bytes": 185014
+ },
+ "luon": {
+  "file": "luon-cave-passage-2024.jpg",
+  "orig": [
+   4862,
+   3246
+  ],
+  "orig_bytes": 16680148,
+  "out": [
+   1600,
+   1068
+  ],
+  "out_bytes": 369512
+ },
+ "thiencung": {
+  "file": "thien-cung-cave-stalactites.jpg",
+  "orig": [
+   6016,
+   4016
+  ],
+  "orig_bytes": 18261649,
+  "out": [
+   1600,
+   1068
+  ],
+  "out_bytes": 409515
+ },
+ "satellite": {
+  "file": "ha-long-bai-tu-long-landsat-2020.jpg",
+  "orig": [
+   5358,
+   3572
+  ],
+  "orig_bytes": 4337194,
+  "out": [
+   1600,
+   1067
+  ],
+  "out_bytes": 372958
+ }
+}
